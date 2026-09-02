@@ -104,10 +104,7 @@ public class PokemonsList extends Fragment implements PokemonAdapter.OnNoteListe
 
 
         if (pokemon.evolutions != null) {
-            bundle.putStringArrayList(
-                    "Evolutions",
-                    new ArrayList<>(pokemon.evolutions)
-            );
+            bundle.putStringArrayList("Evolutions", new ArrayList<>(pokemon.evolutions));
         }
 
         // Création du fragment de détails

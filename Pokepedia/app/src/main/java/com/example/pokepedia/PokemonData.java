@@ -11,10 +11,17 @@ import android.widget.TextView;
 
 import com.example.pokepedia.model.Pokemon;
 
+import java.util.ArrayList;
+
 public class PokemonData extends Fragment {
 
     private TextView pokemonId;
     private TextView pokemonName;
+    private TextView pokemonTypes;
+    private TextView pokemonLocation;
+
+    private TextView pokemonEvolutions;
+
 
     public PokemonData() {
     }
@@ -30,6 +37,9 @@ public class PokemonData extends Fragment {
         View view = inflater.inflate(R.layout.fragment_pokemon_data, container, false);
         pokemonId = view.findViewById(R.id.PokemonId);
         pokemonName = view.findViewById(R.id.name);
+        pokemonTypes = view.findViewById(R.id.Types);
+        pokemonLocation = view.findViewById(R.id.Location);
+        pokemonEvolutions = view.findViewById(R.id.Evolutions);
 
         Bundle args = getArguments();
         if (args != null) {
@@ -38,6 +48,25 @@ public class PokemonData extends Fragment {
 
             String pokemonNameStr = args.getString("Name", "Nom inconnu");
             pokemonName.setText(pokemonNameStr);
+
+            String pokemonTypesStr = "";
+            String pokemonType1Str = args.getString("Types", "Type inconnu");
+            String pokemonType2Str = "";
+            if (args.getString("Types2", null) != null){
+                pokemonType2Str = args.getString("Types2");
+            }
+            pokemonTypesStr = pokemonType1Str + "  " + pokemonType2Str;
+            pokemonTypes.setText(pokemonTypesStr);
+
+            String pokemonLocationStr = args.getString("Location", "Localisation inconnue");
+            pokemonLocation.setText(pokemonLocationStr);
+
+            String pokemonEvolutionsStr = "";
+            ArrayList<String> list = args.getStringArrayList("Evolutions");
+                for (String ev: list){
+                    pokemonEvolutionsStr += ev + "   ";
+                }
+            pokemonEvolutions.setText(pokemonEvolutionsStr);
         }
         return view;
     }
