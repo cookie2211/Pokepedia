@@ -28,7 +28,6 @@ import java.util.List;
 public class PokemonsList extends Fragment implements PokemonAdapter.OnNoteListener {
 
     private String _json = null;
-
     private List<Pokemon> _pokemons = new ArrayList<>();
     private RecyclerView recyclerView;
 
@@ -95,6 +94,34 @@ public class PokemonsList extends Fragment implements PokemonAdapter.OnNoteListe
 
         Bundle bundle = new Bundle();
         bundle.putInt("PokemonId", pokemon.id);
-        bundle.putString("name", pokemon.name);
+        bundle.putString("Name", pokemon.name);
+        bundle.putString("Types", pokemon.types[0].toString());
+        if (pokemon.types[1] != null){
+            bundle.putString("Types2", pokemon.types[1].toString());
+        }
+        bundle.putString("Location", pokemon.location);
+        bundle.putIntArray("Weaknesses", pokemon.weaknesses);
+
+
+        if (pokemon.evolutions != null) {
+            bundle.putStringArrayList(
+                    "Evolutions",
+                    new ArrayList<>(pokemon.evolutions)
+            );
+        }
+
+        // Création du fragment de détails
+        PokemonData pokemonData = new PokemonData();
+
+        // Transmission des données
+        pokemonData.setArguments(bundle);
+
+        // Navigation vers le fragment
+        requireActivity()
+                .getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragmentContainerView, pokemonData)
+                .addToBackStack(null)
+                .commit();
     }
 }

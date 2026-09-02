@@ -5,10 +5,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.pokepedia.model.Pokemon;
-import com.example.pokepedia.R;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +16,7 @@ import java.util.List;
 public class PokemonAdapter extends RecyclerView.Adapter<PokemonAdapter.ViewHolder>  {
 
     private List<Pokemon> _pokemons = new ArrayList<>();
-    private OnNoteListener _onNoteListener;
+    private final OnNoteListener _onNoteListener;
     public PokemonAdapter(List<Pokemon> pokemons, OnNoteListener onNoteListener){
         if (pokemons != null) {
             _pokemons = pokemons;
@@ -42,6 +42,7 @@ public class PokemonAdapter extends RecyclerView.Adapter<PokemonAdapter.ViewHold
         }
     }
 
+    @NonNull
     @Override
     public ViewHolder onCreateViewHolder( ViewGroup parent, int viewType) {
         //inflate the indiv item
@@ -54,7 +55,8 @@ public class PokemonAdapter extends RecyclerView.Adapter<PokemonAdapter.ViewHold
     @Override
     public void onBindViewHolder( PokemonAdapter.ViewHolder holder, int position) {
         Pokemon pokemon = this._pokemons.get(position);
-        holder.textView.setText(pokemon.id + " " + pokemon.name);
+        String txt = pokemon.id + " " + pokemon.name;
+        holder.textView.setText(txt);
     }
 
     @Override
