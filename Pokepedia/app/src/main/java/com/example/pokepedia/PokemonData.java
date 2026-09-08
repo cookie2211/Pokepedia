@@ -7,9 +7,12 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TableLayout;
+import android.widget.TableRow;
 import android.widget.TextView;
 
 import com.example.pokepedia.model.Pokemon;
+import com.example.pokepedia.model.Types;
 
 import java.util.ArrayList;
 
@@ -19,6 +22,8 @@ public class PokemonData extends Fragment {
     private TextView pokemonName;
     private TextView pokemonTypes;
     private TextView pokemonLocation;
+    private TableRow weaknessesRow;
+    private TableRow typesRow;
 
     private TextView pokemonEvolutions;
 
@@ -60,6 +65,24 @@ public class PokemonData extends Fragment {
 
             String pokemonLocationStr = args.getString("Location", "Localisation inconnue");
             pokemonLocation.setText(pokemonLocationStr);
+
+            weaknessesRow = view.findViewById(R.id.weak);
+            typesRow = view.findViewById(R.id.TypeName);
+
+            int[] weaknesses = args.getIntArray("Weaknesses");
+            Types[] types = Types.values();
+            if (weaknesses != null){
+                for (int i = 0; i<weaknesses.length; i++){
+                    TextView tpRow = new TextView(requireContext());
+                    TextView wkRow = new TextView(requireContext());
+
+                    wkRow.setText(String.valueOf(weaknesses[i]));
+                    weaknessesRow.addView(wkRow);
+                    tpRow.setText(types[i].toString());
+                    typesRow.addView(tpRow);
+                }
+
+            }
 
             String pokemonEvolutionsStr = "";
             ArrayList<String> list = args.getStringArrayList("Evolutions");
