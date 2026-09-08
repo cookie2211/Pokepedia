@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
@@ -68,17 +69,23 @@ public class PokemonData extends Fragment {
 
             weaknessesRow = view.findViewById(R.id.weak);
             typesRow = view.findViewById(R.id.TypeName);
+            TableRow.LayoutParams params =
+                    new TableRow.LayoutParams(60, 60);
+
 
             int[] weaknesses = args.getIntArray("Weaknesses");
             Types[] types = Types.values();
             if (weaknesses != null){
                 for (int i = 0; i<weaknesses.length; i++){
-                    TextView tpRow = new TextView(requireContext());
+                    ImageView tpRow = new ImageView(requireContext());
+                    String nomType = types[i].toString().toLowerCase();
+                    int resourceId = getResources().getIdentifier(nomType, "drawable", requireContext().getPackageName());
+                    tpRow.setImageResource(resourceId);
+                    tpRow.setLayoutParams(params);
                     TextView wkRow = new TextView(requireContext());
 
                     wkRow.setText(String.valueOf(weaknesses[i]));
                     weaknessesRow.addView(wkRow);
-                    tpRow.setText(types[i].toString());
                     typesRow.addView(tpRow);
                 }
 
