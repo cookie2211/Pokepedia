@@ -3,11 +3,13 @@ package com.example.pokepedia;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.example.pokepedia.model.Pokemon;
 
 import java.util.ArrayList;
@@ -27,11 +29,13 @@ public class PokemonAdapter extends RecyclerView.Adapter<PokemonAdapter.ViewHold
 
     public static class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener{
         TextView textView;
+        ImageView pokemonMini;
         OnNoteListener onNoteListener;
 
         public ViewHolder(View view,OnNoteListener onNoteListener){
             super(view);
             this.textView = (TextView) view.findViewById(R.id.item);
+            this.pokemonMini = (ImageView) view.findViewById(R.id.pokemonMini);
             this.onNoteListener = onNoteListener;
             view.setOnClickListener(this);
         }
@@ -57,6 +61,14 @@ public class PokemonAdapter extends RecyclerView.Adapter<PokemonAdapter.ViewHold
         Pokemon pokemon = this._pokemons.get(position);
         String txt = pokemon.id + " " + pokemon.name;
         holder.textView.setText(txt);
+
+        ImageView pokemonImage = holder.pokemonMini;
+
+        Glide.with(pokemonImage.getContext())
+                .load("file:///android_asset/mini_pokemons/" + pokemon.id + ".png")
+                .error(android.R.drawable.ic_dialog_alert)
+                .into(pokemonImage);
+
     }
 
     @Override

@@ -1,17 +1,21 @@
 package com.example.pokepedia;
 
+import android.graphics.Typeface;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
 import com.example.pokepedia.model.Pokemon;
 import com.example.pokepedia.model.Types;
 
@@ -21,7 +25,7 @@ public class PokemonData extends Fragment {
 
     private TextView pokemonId;
     private TextView pokemonName;
-    private TextView pokemonTypes;
+    private LinearLayout pokemonTypes;
     private TextView pokemonLocation;
     private TableRow weaknessesRow;
     private TableRow typesRow;
@@ -49,29 +53,60 @@ public class PokemonData extends Fragment {
 
         Bundle args = getArguments();
         if (args != null) {
+
+            // ----------- id -----------
             int pokemonIdInt = args.getInt("PokemonId", 0);
             pokemonId.setText(String.valueOf(pokemonIdInt));
+            pokemonId.setTextSize(24);
+            pokemonId.setGravity(Gravity.CENTER);
 
+            // ----------- name -----------
             String pokemonNameStr = args.getString("Name", "Nom inconnu");
             pokemonName.setText(pokemonNameStr);
+            pokemonName.setTextSize(24);
+            pokemonName.setTypeface(null, Typeface.BOLD);
+            pokemonName.setGravity(Gravity.CENTER);
 
-            String pokemonTypesStr = "";
-            String pokemonType1Str = args.getString("Types", "Type inconnu");
-            String pokemonType2Str = "";
-            if (args.getString("Types2", null) != null){
-                pokemonType2Str = args.getString("Types2");
+            // ----------- image -----------
+
+            ImageView pokemonImage = view.findViewById(R.id.pokemonImage);
+
+            Glide.with(this)
+                    .load("file:///android_asset/pokemons/" + pokemonIdInt + ".png")
+                    .error(android.R.drawable.ic_dialog_alert)
+                    .into(pokemonImage);
+
+            // ----------- types -----------
+            TableRow.LayoutParams params = new TableRow.LayoutParams(250, 250);
+            params.setMargins(10, 5, 10, 5);            String pokemonType1Str = args.getString("Types", null);
+            if (pokemonType1Str != null){
+                ImageView image = new ImageView(requireContext());
+                int resourceId = getResources().getIdentifier("type_"+ pokemonType1Str.toLowerCase(), "drawable", requireContext().getPackageName());
+                image.setImageResource(resourceId);
+                image.setLayoutParams(params);
+
+                pokemonTypes.addView(image);
             }
-            pokemonTypesStr = pokemonType1Str + "  " + pokemonType2Str;
-            pokemonTypes.setText(pokemonTypesStr);
 
+            if (args.getString("Types2", null) != null){
+                String pokemonType2Str = args.getString("Types2");
+                ImageView image = new ImageView(requireContext());
+                int resourceId = getResources().getIdentifier("type_"+ pokemonType2Str.toLowerCase(), "drawable", requireContext().getPackageName());
+                image.setImageResource(resourceId);
+                image.setLayoutParams(params);
+                pokemonTypes.addView(image);
+            }
+
+            // ----------- location -----------
             String pokemonLocationStr = args.getString("Location", "Localisation inconnue");
             pokemonLocation.setText(pokemonLocationStr);
 
+            // ----------- weaknesses -----------
             weaknessesRow = view.findViewById(R.id.weak);
             typesRow = view.findViewById(R.id.TypeName);
-            TableRow.LayoutParams params =
-                    new TableRow.LayoutParams(60, 60);
-
+            params = new TableRow.LayoutParams(60, 60);
+            params.setMargins(0,0, 0, 0);
+            //params.setMargins(2, 2, 2, 2); si un jour je veux des marges dans le tableau
 
             int[] weaknesses = args.getIntArray("Weaknesses");
             Types[] types = Types.values();
@@ -83,6 +118,9 @@ public class PokemonData extends Fragment {
                     tpRow.setImageResource(resourceId);
                     tpRow.setLayoutParams(params);
                     TextView wkRow = new TextView(requireContext());
+                    tpRow.setBackgroundResource(R.drawable.table_cell);
+                    wkRow.setBackgroundResource(R.drawable.table_cell);
+                    wkRow.setGravity(Gravity.CENTER);
 
                     wkRow.setText(String.valueOf(weaknesses[i]));
                     weaknessesRow.addView(wkRow);

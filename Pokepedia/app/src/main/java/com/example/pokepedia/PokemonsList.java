@@ -96,7 +96,7 @@ public class PokemonsList extends Fragment implements PokemonAdapter.OnNoteListe
         bundle.putInt("PokemonId", pokemon.id);
         bundle.putString("Name", pokemon.name);
         bundle.putString("Types", pokemon.types[0].toString());
-        if (pokemon.types[1] != null){
+        if (pokemon.types.length > 1) {
             bundle.putString("Types2", pokemon.types[1].toString());
         }
         bundle.putString("Location", pokemon.location);
