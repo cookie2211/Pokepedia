@@ -1,9 +1,8 @@
-package com.example.pokepedia;
+package com.example.pokepedia.ui.pokemon;
 
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -12,15 +11,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.example.pokepedia.R;
 import com.example.pokepedia.model.Pokemon;
+import com.example.pokepedia.model.PokemonGame;
 import com.google.gson.Gson;
 
-import org.json.JSONArray;
-
-import java.io.Console;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -34,14 +31,14 @@ public class PokemonsList extends Fragment implements PokemonAdapter.OnNoteListe
     public PokemonsList() {
     }
 
-    private String loadJSONFromAsset() {
+    private String loadJSONFromAsset(String file) {
 
         String json = null;
 
         try {
             InputStream is = requireContext()
                     .getAssets()
-                    .open("pokedexV1.json");
+                    .open(file);
 
             int size = is.available();
 
@@ -63,24 +60,58 @@ public class PokemonsList extends Fragment implements PokemonAdapter.OnNoteListe
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Gson gson = new Gson();
-        _json = loadJSONFromAsset();
-        Pokemon[] pokemons =
-                gson.fromJson(_json, Pokemon[].class);
 
-        if (pokemons != null)
-        {
-            _pokemons = Arrays.asList(pokemons);
-        }
-        else{
-            Log.e("PokemonList OnCreate", "ERREUR : JSON file not found !");
+        Gson gson = new Gson();
+
+        // -----------------------------
+        // 1. Récupérer les Pokémon du jeu
+        // -----------------------------
+
+        String pokemonsJson =
+                getArguments().getString("Pokemons");
+
+        PokemonGame[] pokemonsGame =
+                gson.fromJson(pokemonsJson, PokemonGame[].class);
+
+
+        // -----------------------------
+        // 2. Charger le JSON global
+        // -----------------------------
+
+        String jsonGlobal =
+                loadJSONFromAsset("pokemons.json");
+
+        Pokemon[] allPokemons =
+                gson.fromJson(jsonGlobal, Pokemon[].class);
+
+
+        // -----------------------------
+        // 3. Faire la correspondance
+        // -----------------------------
+
+        if (pokemonsGame != null && allPokemons != null) {
+
+            for (PokemonGame pokemonGame : pokemonsGame) {
+
+                for (Pokemon pokemon : allPokemons) {
+
+                    if (pokemon.id == pokemonGame.globalId) {
+
+                        pokemon.locations = pokemonGame.locations;
+
+                        _pokemons.add(pokemon);
+
+                        break;
+                    }
+                }
+            }
         }
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_pokemons_list, container, false);
+        View view = inflater.inflate(R.layout.fragment_list, container, false);
         recyclerView = view.findViewById(R.id.Pokemons);
         recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
         recyclerView.setAdapter(new PokemonAdapter(this._pokemons,this));
@@ -99,12 +130,23 @@ public class PokemonsList extends Fragment implements PokemonAdapter.OnNoteListe
         if (pokemon.types.length > 1) {
             bundle.putString("Types2", pokemon.types[1].toString());
         }
-        bundle.putString("Location", pokemon.location);
+        if (pokemon.locations != null && !pokemon.locations.isEmpty()) {
+            bundle.putStringArrayList("Location", new ArrayList<>(pokemon.locations));
+        }
         bundle.putIntArray("Weaknesses", pokemon.weaknesses);
 
 
+        if (pokemon.locations != null && !pokemon.locations.isEmpty()) {
+            bundle.putString(
+                    "Location",
+                    String.join(", ", pokemon.locations)
+            );
+        }
         if (pokemon.evolutions != null) {
-            bundle.putStringArrayList("Evolutions", new ArrayList<>(pokemon.evolutions));
+            bundle.putIntegerArrayList(
+                    "Evolutions",
+                    new ArrayList<Integer>(pokemon.evolutions)
+            );
         }
 
         // Création du fragment de détails

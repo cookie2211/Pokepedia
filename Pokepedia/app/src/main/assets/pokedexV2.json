@@ -1,0 +1,829 @@
+[
+  {
+  "game": "POKEMON_ROUGE",
+  "pokemons": [
+    {
+      "id": 1,
+      "globalId": 1,
+      "locations": ["Starter"]
+    },
+    {
+      "id": 2,
+      "globalId": 2,
+      "locations": []
+    },
+    {
+      "id": 3,
+      "globalId": 3,
+      "locations": []
+    },
+    {
+      "id": 4,
+      "globalId": 4,
+      "locations": ["Starter"]
+    },
+    {
+      "id": 5,
+      "globalId": 5,
+      "locations": []
+    },
+    {
+      "id": 6,
+      "globalId": 6,
+      "locations": []
+    },
+    {
+      "id": 7,
+      "globalId": 7,
+      "locations": ["Starter"]
+    },
+    {
+      "id": 8,
+      "globalId": 8,
+      "locations": []
+    },
+    {
+      "id": 9,
+      "globalId": 9,
+      "locations": []
+    },
+
+    {
+      "id": 10,
+      "globalId": 10,
+      "locations": ["Forêt de Jade"]
+    },
+    {
+      "id": 11,
+      "globalId": 11,
+      "locations": ["Forêt de Jade"]
+    },
+    {
+      "id": 12,
+      "globalId": 12,
+      "locations": ["Forêt de Jade"]
+    },
+
+    {
+      "id": 13,
+      "globalId": 13,
+      "locations": ["Forêt de Jade"]
+    },
+    {
+      "id": 14,
+      "globalId": 14,
+      "locations": ["Forêt de Jade"]
+    },
+    {
+      "id": 15,
+      "globalId": 15,
+      "locations": ["Forêt de Jade"]
+    },
+
+    {
+      "id": 16,
+      "globalId": 16,
+      "locations": ["Route 1", "Route 2", "Route 3"]
+    },
+    {
+      "id": 17,
+      "globalId": 17,
+      "locations": ["Route 1", "Route 2", "Route 3"]
+    },
+    {
+      "id": 18,
+      "globalId": 18,
+      "locations": ["Route 16", "Route 17", "Route 18"]
+    },
+
+    {
+      "id": 19,
+      "globalId": 19,
+      "locations": ["Route 1", "Route 2", "Route 4", "Route 9", "Route 16", "Route 18"]
+    },
+    {
+      "id": 20,
+      "globalId": 20,
+      "locations": ["Route 16", "Route 18"]
+    },
+
+    {
+      "id": 21,
+      "globalId": 21,
+      "locations": ["Route 3", "Route 4", "Route 9", "Route 16", "Route 18"]
+    },
+    {
+      "id": 22,
+      "globalId": 22,
+      "locations": ["Route 17", "Route 18"]
+    },
+
+    {
+      "id": 23,
+      "globalId": 23,
+      "locations": ["Route 4", "Route 8", "Route 9", "Route 10", "Route 23"]
+    },
+    {
+      "id": 24,
+      "globalId": 24,
+      "locations": []
+    },
+
+    {
+      "id": 25,
+      "globalId": 25,
+      "locations": ["Forêt de Jade", "Zone Safari"]
+    },
+    {
+      "id": 26,
+      "globalId": 26,
+      "locations": []
+    },
+
+    {
+      "id": 27,
+      "globalId": 27,
+      "locations": ["Route 3", "Route 4", "Route 9", "Route 10", "Route 22"]
+    },
+    {
+      "id": 28,
+      "globalId": 28,
+      "locations": []
+    },
+
+    {
+      "id": 29,
+      "globalId": 29,
+      "locations": ["Route 22", "Zone Safari"]
+    },
+    {
+      "id": 30,
+      "globalId": 30,
+      "locations": ["Route 9", "Route 10", "Zone Safari"]
+    },
+    {
+      "id": 31,
+      "globalId": 31,
+      "locations": []
+    },
+
+    {
+      "id": 32,
+      "globalId": 32,
+      "locations": ["Route 22", "Zone Safari"]
+    },
+    {
+      "id": 33,
+      "globalId": 33,
+      "locations": ["Route 9", "Route 10", "Zone Safari"]
+    },
+    {
+      "id": 34,
+      "globalId": 34,
+      "locations": []
+    },
+
+    {
+      "id": 35,
+      "globalId": 35,
+      "locations": ["Mont Sélénite", "Zone Safari"]
+    },
+    {
+      "id": 36,
+      "globalId": 36,
+      "locations": []
+    },
+
+    {
+      "id": 37,
+      "globalId": 37,
+      "locations": ["Route 7", "Route 8", "Manoir Pokémon"]
+    },
+    {
+      "id": 38,
+      "globalId": 38,
+      "locations": []
+    },
+
+    {
+      "id": 39,
+      "globalId": 39,
+      "locations": ["Mont Sélénite", "Route 3"]
+    },
+    {
+      "id": 40,
+      "globalId": 40,
+      "locations": []
+    },
+
+    {
+      "id": 41,
+      "globalId": 41,
+      "locations": ["Mont Sélénite", "Tunnel de Taupiqueur"]
+    },
+    {
+      "id": 42,
+      "globalId": 42,
+      "locations": ["Mont Sélénite"]
+    },
+
+    {
+      "id": 43,
+      "globalId": 43,
+      "locations": ["Route 5", "Route 6", "Route 7", "Route 12", "Route 24", "Route 25"]
+    },
+    {
+      "id": 44,
+      "globalId": 44,
+      "locations": ["Route 5", "Route 6", "Route 7", "Route 12", "Route 24", "Route 25"]
+    },
+    {
+      "id": 45,
+      "globalId": 45,
+      "locations": []
+    },
+
+    {
+      "id": 46,
+      "globalId": 46,
+      "locations": ["Forêt de Jade", "Zone Safari"]
+    },
+    {
+      "id": 47,
+      "globalId": 47,
+      "locations": []
+    },
+
+    {
+      "id": 48,
+      "globalId": 48,
+      "locations": ["Route 12", "Route 13", "Route 14", "Route 15", "Zone Safari"]
+    },
+    {
+      "id": 49,
+      "globalId": 49,
+      "locations": []
+    },
+
+    {
+      "id": 50,
+      "globalId": 50,
+      "locations": ["Tunnel de Taupiqueur"]
+    },
+    {
+      "id": 51,
+      "globalId": 51,
+      "locations": ["Tunnel de Taupiqueur"]
+    },
+
+    {
+      "id": 52,
+      "globalId": 52,
+      "locations": ["Route 5", "Route 6", "Route 7", "Route 8"]
+    },
+    {
+      "id": 53,
+      "globalId": 53,
+      "locations": []
+    },
+
+    {
+      "id": 54,
+      "globalId": 54,
+      "locations": ["Route 6", "Route 15", "Zone Safari"]
+    },
+    {
+      "id": 55,
+      "globalId": 55,
+      "locations": []
+    },
+
+    {
+      "id": 56,
+      "globalId": 56,
+      "locations": ["Route 3", "Route 4", "Route 22", "Route 23"]
+    },
+    {
+      "id": 57,
+      "globalId": 57,
+      "locations": []
+    },
+
+    {
+      "id": 58,
+      "globalId": 58,
+      "locations": ["Route 7", "Route 8", "Manoir Pokémon"]
+    },
+    {
+      "id": 59,
+      "globalId": 59,
+      "locations": []
+    },
+
+    {
+      "id": 60,
+      "globalId": 60,
+      "locations": ["Route 6", "Route 11", "Zone Safari"]
+    },
+    {
+      "id": 61,
+      "globalId": 61,
+      "locations": []
+    },
+    {
+      "id": 62,
+      "globalId": 62,
+      "locations": []
+    },
+
+    {
+      "id": 63,
+      "globalId": 63,
+      "locations": ["Route 24", "Route 25", "Grotte Inconnue"]
+    },
+    {
+      "id": 64,
+      "globalId": 64,
+      "locations": []
+    },
+    {
+      "id": 65,
+      "globalId": 65,
+      "locations": []
+    },
+
+    {
+      "id": 66,
+      "globalId": 66,
+      "locations": ["Route 10", "Route 15", "Grotte Inconnue"]
+    },
+    {
+      "id": 67,
+      "globalId": 67,
+      "locations": []
+    },
+    {
+      "id": 68,
+      "globalId": 68,
+      "locations": []
+    },
+
+    {
+      "id": 69,
+      "globalId": 69,
+      "locations": ["Route 5", "Route 6", "Route 7", "Route 12", "Route 13", "Route 14", "Route 15"]
+    },
+    {
+      "id": 70,
+      "globalId": 70,
+      "locations": []
+    },
+    {
+      "id": 71,
+      "globalId": 71,
+      "locations": []
+    },
+
+    {
+      "id": 72,
+      "globalId": 72,
+      "locations": ["Route 19", "Route 20", "Route 21", "Îles Écume"]
+    },
+    {
+      "id": 73,
+      "globalId": 73,
+      "locations": []
+    },
+
+    {
+      "id": 74,
+      "globalId": 74,
+      "locations": ["Mont Sélénite"]
+    },
+    {
+      "id": 75,
+      "globalId": 75,
+      "locations": []
+    },
+    {
+      "id": 76,
+      "globalId": 76,
+      "locations": []
+    },
+
+    {
+      "id": 77,
+      "globalId": 77,
+      "locations": ["Route 17"]
+    },
+    {
+      "id": 78,
+      "globalId": 78,
+      "locations": []
+    },
+
+    {
+      "id": 79,
+      "globalId": 79,
+      "locations": ["Route 12", "Route 16"]
+    },
+    {
+      "id": 80,
+      "globalId": 80,
+      "locations": []
+    },
+
+    {
+      "id": 81,
+      "globalId": 81,
+      "locations": ["Route 10"]
+    },
+    {
+      "id": 82,
+      "globalId": 82,
+      "locations": []
+    },
+
+    {
+      "id": 83,
+      "globalId": 83,
+      "locations": ["Route 12", "Route 13", "Route 14", "Route 15"]
+    },
+
+    {
+      "id": 84,
+      "globalId": 84,
+      "locations": ["Route 17", "Route 18"]
+    },
+    {
+      "id": 85,
+      "globalId": 85,
+      "locations": []
+    },
+
+    {
+      "id": 86,
+      "globalId": 86,
+      "locations": ["Route 19", "Route 20", "Route 21", "Îles Écume"]
+    },
+    {
+      "id": 87,
+      "globalId": 87,
+      "locations": []
+    },
+
+    {
+      "id": 88,
+      "globalId": 88,
+      "locations": ["Manoir Pokémon"]
+    },
+    {
+      "id": 89,
+      "globalId": 89,
+      "locations": []
+    },
+
+    {
+      "id": 90,
+      "globalId": 90,
+      "locations": ["Îles Écume"]
+    },
+    {
+      "id": 91,
+      "globalId": 91,
+      "locations": []
+    },
+
+    {
+      "id": 92,
+      "globalId": 92,
+      "locations": ["Tour Pokémon"]
+    },
+    {
+      "id": 93,
+      "globalId": 93,
+      "locations": []
+    },
+    {
+      "id": 94,
+      "globalId": 94,
+      "locations": []
+    },
+
+    {
+      "id": 95,
+      "globalId": 95,
+      "locations": ["Tunnel Rock"]
+    },
+
+    {
+      "id": 96,
+      "globalId": 96,
+      "locations": ["Route 11", "Route 12"]
+    },
+    {
+      "id": 97,
+      "globalId": 97,
+      "locations": []
+    },
+
+    {
+      "id": 98,
+      "globalId": 98,
+      "locations": ["Route 11", "Route 23", "Zone Safari"]
+    },
+    {
+      "id": 99,
+      "globalId": 99,
+      "locations": []
+    },
+
+    {
+      "id": 100,
+      "globalId": 100,
+      "locations": ["Route 10"]
+    },
+    {
+      "id": 101,
+      "globalId": 101,
+      "locations": []
+    },
+
+    {
+      "id": 102,
+      "globalId": 102,
+      "locations": ["Zone Safari"]
+    },
+    {
+      "id": 103,
+      "globalId": 103,
+      "locations": []
+    },
+
+    {
+      "id": 104,
+      "globalId": 104,
+      "locations": ["Zone Safari"]
+    },
+    {
+      "id": 105,
+      "globalId": 105,
+      "locations": []
+    },
+
+    {
+      "id": 106,
+      "globalId": 106,
+      "locations": []
+    },
+    {
+      "id": 107,
+      "globalId": 107,
+      "locations": []
+    },
+
+    {
+      "id": 108,
+      "globalId": 108,
+      "locations": []
+    },
+
+    {
+      "id": 109,
+      "globalId": 109,
+      "locations": ["Manoir Pokémon"]
+    },
+    {
+      "id": 110,
+      "globalId": 110,
+      "locations": []
+    },
+
+    {
+      "id": 111,
+      "globalId": 111,
+      "locations": ["Zone Safari"]
+    },
+    {
+      "id": 112,
+      "globalId": 112,
+      "locations": []
+    },
+
+    {
+      "id": 113,
+      "globalId": 113,
+      "locations": ["Zone Safari"]
+    },
+    {
+      "id": 114,
+      "globalId": 114,
+      "locations": ["Zone Safari"]
+    },
+    {
+      "id": 115,
+      "globalId": 115,
+      "locations": []
+    },
+
+    {
+      "id": 116,
+      "globalId": 116,
+      "locations": ["Route 19", "Route 20", "Îles Écume"]
+    },
+    {
+      "id": 117,
+      "globalId": 117,
+      "locations": []
+    },
+
+    {
+      "id": 118,
+      "globalId": 118,
+      "locations": ["Route 6", "Route 11", "Zone Safari"]
+    },
+    {
+      "id": 119,
+      "globalId": 119,
+      "locations": []
+    },
+
+    {
+      "id": 120,
+      "globalId": 120,
+      "locations": ["Route 19", "Route 20", "Route 21"]
+    },
+    {
+      "id": 121,
+      "globalId": 121,
+      "locations": []
+    },
+
+    {
+      "id": 122,
+      "globalId": 122,
+      "locations": ["Zone Safari"]
+    },
+
+    {
+      "id": 123,
+      "globalId": 123,
+      "locations": ["Zone Safari"]
+    },
+
+    {
+      "id": 124,
+      "globalId": 124,
+      "locations": []
+    },
+    {
+      "id": 125,
+      "globalId": 125,
+      "locations": ["Centrale"]
+    },
+    {
+      "id": 126,
+      "globalId": 126,
+      "locations": ["Manoir Pokémon"]
+    },
+    {
+      "id": 127,
+      "globalId": 127,
+      "locations": ["Zone Safari"]
+    },
+    {
+      "id": 128,
+      "globalId": 128,
+      "locations": ["Route 20", "Route 21"]
+    },
+
+    {
+      "id": 129,
+      "globalId": 129,
+      "locations": ["Pêche"]
+    },
+    {
+      "id": 130,
+      "globalId": 130,
+      "locations": []
+    },
+
+    {
+      "id": 131,
+      "globalId": 131,
+      "locations": ["Grottes", "Cadeau"]
+    },
+
+    {
+      "id": 132,
+      "globalId": 132,
+      "locations": ["Cadeau"]
+    },
+
+    {
+      "id": 133,
+      "globalId": 133,
+      "locations": ["Route 17"]
+    },
+    {
+      "id": 134,
+      "globalId": 134,
+      "locations": []
+    },
+    {
+      "id": 135,
+      "globalId": 135,
+      "locations": ["Centrale"]
+    },
+    {
+      "id": 136,
+      "globalId": 136,
+      "locations": []
+    },
+
+    {
+      "id": 137,
+      "globalId": 137,
+      "locations": ["Cadeau"]
+    },
+
+    {
+      "id": 138,
+      "globalId": 138,
+      "locations": ["Fossile"]
+    },
+    {
+      "id": 139,
+      "globalId": 139,
+      "locations": []
+    },
+
+    {
+      "id": 140,
+      "globalId": 140,
+      "locations": ["Fossile"]
+    },
+    {
+      "id": 141,
+      "globalId": 141,
+      "locations": []
+    },
+
+    {
+      "id": 142,
+      "globalId": 142,
+      "locations": ["Résurrection de fossile"]
+    },
+
+    {
+      "id": 143,
+      "globalId": 143,
+      "locations": ["Route 12", "Route 16"]
+    },
+
+    {
+      "id": 144,
+      "globalId": 144,
+      "locations": ["Îles Écume"]
+    },
+    {
+      "id": 145,
+      "globalId": 145,
+      "locations": ["Centrale"]
+    },
+    {
+      "id": 146,
+      "globalId": 146,
+      "locations": ["Route Victoire"]
+    },
+
+    {
+      "id": 147,
+      "globalId": 147,
+      "locations": ["Zone Safari"]
+    },
+    {
+      "id": 148,
+      "globalId": 148,
+      "locations": []
+    },
+    {
+      "id": 149,
+      "globalId": 149,
+      "locations": []
+    },
+
+    {
+      "id": 150,
+      "globalId": 150,
+      "locations": ["Grotte Inconnue"]
+    },
+
+    {
+      "id": 151,
+      "globalId": 151,
+      "locations": ["Événement"]
+    }
+  ]
+}
+]

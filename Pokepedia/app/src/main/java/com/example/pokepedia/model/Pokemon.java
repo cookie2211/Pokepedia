@@ -7,10 +7,7 @@ public class Pokemon {
     public String name;
     public Types[] types;
     public int[] weaknesses = new int[18];
+    public List<String> locations;
 
-    public String location;
-
-    public int evolutionStade;
-
-    public List<String> evolutions;
+    public List<Integer> evolutions;
 }

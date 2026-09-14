@@ -1,4 +1,4 @@
-package com.example.pokepedia;
+package com.example.pokepedia.ui.pokemon;
 
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -11,12 +11,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
-import com.example.pokepedia.model.Pokemon;
+import com.example.pokepedia.R;
 import com.example.pokepedia.model.Types;
 
 import java.util.ArrayList;
@@ -98,8 +97,15 @@ public class PokemonData extends Fragment {
             }
 
             // ----------- location -----------
-            String pokemonLocationStr = args.getString("Location", "Localisation inconnue");
-            pokemonLocation.setText(pokemonLocationStr);
+
+            String location = args.getString("Location");
+
+            if (location == null) {
+                pokemonLocation.setText("Localisation inconnue");
+            }
+            else{
+                pokemonLocation.setText(location);
+            }
 
             // ----------- weaknesses -----------
             weaknessesRow = view.findViewById(R.id.weak);
@@ -129,10 +135,12 @@ public class PokemonData extends Fragment {
 
             }
 
+            // ----------- evolutions -----------
+
             String pokemonEvolutionsStr = "";
-            ArrayList<String> list = args.getStringArrayList("Evolutions");
-                for (String ev: list){
-                    pokemonEvolutionsStr += ev + "   ";
+            ArrayList<Integer> list = args.getIntegerArrayList("Evolutions");
+                for (Integer ev: list){
+                    pokemonEvolutionsStr += ev.toString() + "   ";
                 }
             pokemonEvolutions.setText(pokemonEvolutionsStr);
         }

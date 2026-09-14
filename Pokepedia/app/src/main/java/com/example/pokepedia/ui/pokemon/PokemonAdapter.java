@@ -1,24 +1,26 @@
-package com.example.pokepedia;
+package com.example.pokepedia.ui.pokemon;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.example.pokepedia.ui.game.GameViewHolder;
+import com.example.pokepedia.R;
 import com.example.pokepedia.model.Pokemon;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class PokemonAdapter extends RecyclerView.Adapter<PokemonAdapter.ViewHolder>  {
+public class PokemonAdapter extends RecyclerView.Adapter<PokemonViewHolder>  {
 
     private List<Pokemon> _pokemons = new ArrayList<>();
     private final OnNoteListener _onNoteListener;
+
     public PokemonAdapter(List<Pokemon> pokemons, OnNoteListener onNoteListener){
         if (pokemons != null) {
             _pokemons = pokemons;
@@ -26,38 +28,18 @@ public class PokemonAdapter extends RecyclerView.Adapter<PokemonAdapter.ViewHold
         _onNoteListener = onNoteListener;
     }
 
-
-    public static class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener{
-        TextView textView;
-        ImageView pokemonMini;
-        OnNoteListener onNoteListener;
-
-        public ViewHolder(View view,OnNoteListener onNoteListener){
-            super(view);
-            this.textView = (TextView) view.findViewById(R.id.item);
-            this.pokemonMini = (ImageView) view.findViewById(R.id.pokemonMini);
-            this.onNoteListener = onNoteListener;
-            view.setOnClickListener(this);
-        }
-
-        @Override
-        public void onClick(View v) {
-            this.onNoteListener.onNoteClick(getAdapterPosition());
-        }
-    }
-
     @NonNull
     @Override
-    public ViewHolder onCreateViewHolder( ViewGroup parent, int viewType) {
+    public PokemonViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         //inflate the indiv item
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.holder,parent,false);
 
-        return new ViewHolder(view, this._onNoteListener);
+        return new PokemonViewHolder(view, this._onNoteListener);
     }
 
     @Override
-    public void onBindViewHolder( PokemonAdapter.ViewHolder holder, int position) {
+    public void onBindViewHolder(PokemonViewHolder holder, int position) {
         Pokemon pokemon = this._pokemons.get(position);
         String txt = pokemon.id + " " + pokemon.name;
         holder.textView.setText(txt);
