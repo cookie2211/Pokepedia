@@ -69,11 +69,11 @@
 
         </TableLayout>
 
-        <TextView
+        <LinearLayout
             android:id="@+id/Evolutions"
             android:layout_width="match_parent"
-            android:layout_height="57dp"
-            android:text="evolutions" />
+            android:layout_height="match_parent"
+            android:orientation="horizontal"></LinearLayout>
 
     </LinearLayout>
 

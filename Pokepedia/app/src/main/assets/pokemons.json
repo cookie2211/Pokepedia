@@ -162,7 +162,7 @@
     },
     {
       "id": 24,
-      "name": "Airmure",
+      "name": "Arbok",
       "types": ["POISON"],
       "weaknesses": [1, 1, 1, 1, 1, 1, 1, -2, 2, 1, 2, 1, 1, 1, 1, 1, 1, -2],
       "evolutions": [23]

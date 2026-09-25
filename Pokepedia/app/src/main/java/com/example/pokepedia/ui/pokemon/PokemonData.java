@@ -1,5 +1,7 @@
 package com.example.pokepedia.ui.pokemon;
 
+import static android.view.Gravity.CENTER;
+
 import android.graphics.Typeface;
 import android.os.Bundle;
 
@@ -16,9 +18,14 @@ import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 import com.example.pokepedia.R;
+import com.example.pokepedia.model.Pokemon;
 import com.example.pokepedia.model.Types;
+import com.google.gson.Gson;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.List;
 
 public class PokemonData extends Fragment {
 
@@ -29,7 +36,7 @@ public class PokemonData extends Fragment {
     private TableRow weaknessesRow;
     private TableRow typesRow;
 
-    private TextView pokemonEvolutions;
+    private LinearLayout pokemonEvolutions;
 
 
     public PokemonData() {
@@ -57,14 +64,14 @@ public class PokemonData extends Fragment {
             int pokemonIdInt = args.getInt("PokemonId", 0);
             pokemonId.setText(String.valueOf(pokemonIdInt));
             pokemonId.setTextSize(24);
-            pokemonId.setGravity(Gravity.CENTER);
+            pokemonId.setGravity(CENTER);
 
             // ----------- name -----------
             String pokemonNameStr = args.getString("Name", "Nom inconnu");
             pokemonName.setText(pokemonNameStr);
             pokemonName.setTextSize(24);
             pokemonName.setTypeface(null, Typeface.BOLD);
-            pokemonName.setGravity(Gravity.CENTER);
+            pokemonName.setGravity(CENTER);
 
             // ----------- image -----------
 
@@ -112,8 +119,6 @@ public class PokemonData extends Fragment {
             typesRow = view.findViewById(R.id.TypeName);
             params = new TableRow.LayoutParams(60, 60);
             params.setMargins(0,0, 0, 0);
-            //params.setMargins(2, 2, 2, 2); si un jour je veux des marges dans le tableau
-
             int[] weaknesses = args.getIntArray("Weaknesses");
             Types[] types = Types.values();
             if (weaknesses != null){
@@ -126,7 +131,7 @@ public class PokemonData extends Fragment {
                     TextView wkRow = new TextView(requireContext());
                     tpRow.setBackgroundResource(R.drawable.table_cell);
                     wkRow.setBackgroundResource(R.drawable.table_cell);
-                    wkRow.setGravity(Gravity.CENTER);
+                    wkRow.setGravity(CENTER);
 
                     wkRow.setText(String.valueOf(weaknesses[i]));
                     weaknessesRow.addView(wkRow);
@@ -136,14 +141,113 @@ public class PokemonData extends Fragment {
             }
 
             // ----------- evolutions -----------
-
-            String pokemonEvolutionsStr = "";
+            TableRow.LayoutParams paramsEv = new TableRow.LayoutParams(200,200);
+            paramsEv.gravity = CENTER;
             ArrayList<Integer> list = args.getIntegerArrayList("Evolutions");
-                for (Integer ev: list){
-                    pokemonEvolutionsStr += ev.toString() + "   ";
-                }
-            pokemonEvolutions.setText(pokemonEvolutionsStr);
+            for (Integer ev: list){
+                ImageView imageEv = new ImageView(requireContext());
+                Glide.with(this)
+                        .load("file:///android_asset/pokemons/" + ev + ".png")
+                        .error(android.R.drawable.ic_dialog_alert)
+                        .into(imageEv);
+                imageEv.setLayoutParams(paramsEv);
+                imageEv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                imageEv.setOnClickListener(v->{
+                    Pokemon pokemon = getPokemonById(ev);
+
+                    Bundle bundle = new Bundle();
+                    bundle.putInt("PokemonId", pokemon.id);
+                    bundle.putString("Name", pokemon.name);
+                    bundle.putString("Types", pokemon.types[0].toString());
+                    if (pokemon.types.length > 1) {
+                        bundle.putString("Types2", pokemon.types[1].toString());
+                    }
+                    if (pokemon.locations != null && !pokemon.locations.isEmpty()) {
+                        bundle.putStringArrayList("Location", new ArrayList<>(pokemon.locations));
+                    }
+                    bundle.putIntArray("Weaknesses", pokemon.weaknesses);
+
+
+                    if (pokemon.locations != null && !pokemon.locations.isEmpty()) {
+                        bundle.putString(
+                                "Location",
+                                String.join(", ", pokemon.locations)
+                        );
+                    }
+                    if (pokemon.evolutions != null) {
+                        bundle.putIntegerArrayList(
+                                "Evolutions",
+                                new ArrayList<Integer>(pokemon.evolutions)
+                        );
+                    }
+
+                    // Création du fragment de détails
+                    PokemonData pokemonData = new PokemonData();
+
+                    // Transmission des données
+                    pokemonData.setArguments(bundle);
+
+                    // Navigation vers le fragment
+                    requireActivity()
+                            .getSupportFragmentManager()
+                            .beginTransaction()
+                            .replace(R.id.fragmentContainerView, pokemonData)
+                            .addToBackStack(null)
+                            .commit();
+                });
+                pokemonEvolutions.addView(imageEv);
+
+            }
         }
         return view;
+    }
+
+    private Pokemon getPokemonById(int id){
+        Pokemon pok = new Pokemon();
+        Gson gson = new Gson();
+        String jsonGlobal =
+                loadJSONFromAsset("pokemons.json");
+
+        Pokemon[] allPokemons =
+                gson.fromJson(jsonGlobal, Pokemon[].class);
+
+        for (Pokemon pokemon : allPokemons) {
+
+            if (pokemon.id == id) {
+
+                //pokemon.locations = pokemonGame.locations;
+
+                pok = pokemon;
+
+                break;
+            }
+        }
+        return pok;
+    }
+
+    private String loadJSONFromAsset(String file) {
+
+        String json = null;
+
+        try {
+            InputStream is = requireContext()
+                    .getAssets()
+                    .open(file);
+
+            int size = is.available();
+
+            byte[] buffer = new byte[size];
+
+            is.read(buffer);
+
+            is.close();
+
+            json = new String(buffer, "UTF-8");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return json;
     }
 }
